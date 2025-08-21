@@ -42,7 +42,7 @@ def contact():
 
         msg = Message(
             subject=f"Portfolio Contact: {name}",
-            recipients=[os.environ.get("MAIL_USERNAME")],  # your email
+            recipients=[os.environ.get("MAIL_USERNAME")],
             body=f"From: {name}\nEmail: {email}\n\nMessage:\n{message_body}"
         )
 
@@ -56,5 +56,13 @@ def contact():
 
     return render_template("contact.html")
 
+
+from projects.logistics import logistics_bp
+from projects.scheduler import scheduler_bp
+
+app.register_blueprint(logistics_bp)
+app.register_blueprint(scheduler_bp)
+
 if __name__ == "__main__":
     app.run(debug=True)
+
